@@ -10,7 +10,6 @@ import {
   Music,
   Terminal,
 } from "lucide-react";
-import { AlphabetteHeader } from "./components/AlphabetteHeader";
 import { PhysicsLab } from "./components/PhysicsLab";
 import { AnalysisSection } from "./components/AnalysisSection";
 import { DocumentLibrary } from "./components/DocumentLibrary";
@@ -18,9 +17,9 @@ import { StellarCanvas } from "./components/StellarCanvas";
 import { StellarAudioDock } from "./components/StellarAudioDock";
 import { FanfareNote, stellarAudio } from "./audio/stellarAudio";
 
-const HERO_IMG = "/src/assets/images/vcg_hero_khronon_1797712468916.jpg";
-const SADDLE0_IMG = "/src/assets/images/vcg_saddle0_dust_1797712471042.jpg";
-const SADDLE1_IMG = "/src/assets/images/vcg_saddle1_polarized_1797712472244.jpg";
+import HERO_IMG from "./assets/images/vcg_hero_khronon_1797712468916.jpg";
+import SADDLE0_IMG from "./assets/images/vcg_saddle0_dust_1797712471042.jpg";
+import SADDLE1_IMG from "./assets/images/vcg_saddle1_polarized_1797712472244.jpg";
 
 const REPRO_CMD = `git clone https://github.com/azertylm/vcg-theory.git
 cd vcg-theory
@@ -142,23 +141,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    // Le jour/nuit est piloté par la barre Alphabette officielle (classe « dark » sur <html>).
     const root = document.documentElement;
-    if (isDark) root.classList.add("dark");
-    else root.classList.remove("dark");
-    try {
-      localStorage.setItem("alphabette_theme", isDark ? "dark" : "light");
-    } catch {
-      // ignore
-    }
-  }, [isDark]);
+    const sync = () => setIsDark(root.classList.contains("dark"));
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem("alphabette_big_mode", String(isBigMode));
-    } catch {
-      // ignore
-    }
-  }, [isBigMode]);
 
   useEffect(() => {
     const onScroll = () => setShowBackTop(window.scrollY > 420);
@@ -195,17 +186,6 @@ export default function App() {
     >
       {/* AUDIO-REACTIVE COSMIC STARFIELD & KHRONON GEODESICS */}
       <StellarCanvas isDark={isDark} disabled={isSimpleMode} />
-
-      {/* MANDATORY ALPHABETTE DOUBLE NAVIGATION BAR */}
-      <AlphabetteHeader
-        isDark={isDark}
-        onToggleDark={() => setIsDark((d) => !d)}
-        isBigMode={isBigMode}
-        onToggleBigMode={() => setIsBigMode((b) => !b)}
-        isSimpleMode={isSimpleMode}
-        onToggleSimpleMode={handleToggleSimple}
-        onToast={showToast}
-      />
 
       {/* Toast Feedback */}
       {toast && (
