@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* BIG mode accessibility scaling — isolated strictly to <main> and <footer> so the Alphabette Double Header stays fixed in px */
+.vcg-big-mode main {
+  font-size: 20px;
+  line-height: 1.72;
+}
+
+.vcg-big-mode main p,
+.vcg-big-mode main li,
+.vcg-big-mode main td,
+.vcg-big-mode main dd {
+  font-size: 1.05em;
+  line-height: 1.72;
+}
+
+.vcg-big-mode main h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+}
+
+.vcg-big-mode main h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+}
+
+.vcg-big-mode main h3 {
+  font-size: 1.35rem;
+}
+
+/* Mode simple — removes subtle decorative motion and enhances clarity */
+.vcg-simple-mode .vcg-non-essential {
+  display: none !important;
+}
+
+.vcg-simple-mode main {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Print optimization */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
+
+@keyframes vcg-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vcg-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes vcg-ripple-wave {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.vcg-orbit-cw {
+  animation: vcg-orbit-cw 46s linear infinite;
+}
+
+.vcg-orbit-ccw {
+  animation: vcg-orbit-ccw 64s linear infinite;
+}
+
+.vcg-wave-ring {
+  animation: vcg-ripple-wave 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.vcg-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vcg-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .vcg-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

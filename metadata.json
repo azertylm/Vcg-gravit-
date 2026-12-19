@@ -1,0 +1,6 @@
+{
+  "name": "VCG — Vide à Cohérence Gravitationnelle",
+  "description": "Portail de recherche exploratoire VCG (Vide à Cohérence Gravitationnelle) par Valentin Richaud : architecture biphasique, laboratoire interactif μ₂D et ξ, analyses SPARC V40–V44 et bibliothèque intégrale des 119 PDF et documents du dépôt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
